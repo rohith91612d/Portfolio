@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohith Kondapaneni — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0D12;
+    --panel:#12151C;
+    --panel-hover:#171B24;
+    --line:#242832;
+    --ink:#EDEFF3;
+    --muted:#9198A6;
+    --muted-dim:#5B6270;
+    --accent:#5B8CFF;
+    --accent-soft:rgba(91,140,255,0.12);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter', sans-serif; line-height:1.6; font-size:15px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    opacity:0; animation:page-in .6s ease forwards;
+  }
+  @keyframes page-in{ to{opacity:1;} }
+
+  .bg-glow{
+    position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  }
+  .bg-glow::before, .bg-glow::after{
+    content:''; position:absolute; border-radius:50%; filter:blur(90px);
+    opacity:.5; will-change:transform;
+  }
+  .bg-glow::before{
+    width:560px; height:560px; top:-180px; left:-140px;
+    background:radial-gradient(circle at 30% 30%, rgba(91,140,255,0.35), transparent 70%);
+    animation:float-a 22s ease-in-out infinite;
+  }
+  .bg-glow::after{
+    width:520px; height:520px; bottom:-200px; right:-160px;
+    background:radial-gradient(circle at 60% 60%, rgba(139,92,246,0.28), transparent 70%);
+    animation:float-b 26s ease-in-out infinite;
+  }
+  @keyframes float-a{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(60px,80px) scale(1.12); }
+  }
+  @keyframes float-b{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(-50px,-60px) scale(1.08); }
+  }
+  .bg-grid{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+  }
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent-soft);}
+
+  * { transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:0.001ms !important; animation-duration:0.001ms !important; scroll-behavior:auto !important;}
+    body{opacity:1; animation:none;}
+  }
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav.top{
+    position:sticky; top:0; z-index:20;
+    background:rgba(11,13,18,0.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.top .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .brand{font-weight:700; font-size:15px; letter-spacing:-0.01em;}
+  .navlinks{display:none; gap:26px; font-size:13.5px; color:var(--muted);}
+  .navlinks a:hover{color:var(--ink);}
+  @media (min-width:680px){ .navlinks{display:flex;} }
+
+  /* HERO */
+  header.hero{padding:64px 0 48px;}
+  .avatar-ring{
+    width:64px; height:64px; border-radius:16px;
+    background:linear-gradient(135deg, var(--accent), #8B5CF6);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:20px; color:#fff; margin-bottom:22px;
+  }
+  header.hero h1{font-size:34px; margin:0 0 6px; font-weight:800; letter-spacing:-0.02em;}
+  header.hero .role{color:var(--muted); font-size:16px; margin-bottom:20px;}
+  .contact-pills{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:13px; padding:8px 14px; border-radius:999px;
+    background:var(--panel); border:1px solid var(--line); color:var(--ink);
+    transition:border-color .25s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+  }
+  .pill:hover{border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 18px rgba(91,140,255,0.15);}
+
+  /* SECTIONS */
+  section{padding:44px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .sec-head h2{font-size:20px; margin:0; font-weight:700; letter-spacing:-0.01em;}
+  .sec-head .count{font-size:12.5px; color:var(--muted-dim); font-family:'IBM Plex Mono', monospace;}
+  .sec-head .spacer{flex:1;}
+  .li-link{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent); border:1px solid rgba(91,140,255,0.3);
+    transition:background .25s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+  }
+  .li-link:hover{background:rgba(91,140,255,0.2); transform:translateY(-2px); box-shadow:0 6px 18px rgba(91,140,255,0.2);}
+  .li-link svg{width:12px; height:12px;}
+
+  p.body-text{color:#C6CBD4; margin:0; max-width:68ch; font-size:14.5px;}
+
+  /* SKILLS */
+  .skill-grid{display:grid; gap:12px;}
+  @media (min-width:700px){ .skill-grid{grid-template-columns:repeat(2,1fr);} }
+  .skill-block{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+  .skill-block h4{margin:0 0 10px; font-size:12.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:7px;}
+  .tag{font-size:12.5px; padding:5px 10px; border-radius:7px; background:#1B2029; color:#D6DAE2; border:1px solid var(--line);}
+
+  /* PROJECT CARDS */
+  .card-grid{display:grid; gap:14px;}
+  @media (min-width:700px){ .card-grid{grid-template-columns:repeat(2,1fr);} }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, background .3s ease, box-shadow .3s ease;
+  }
+  .card:hover{transform:translateY(-4px); border-color:#3B4258; background:var(--panel-hover); box-shadow:0 14px 30px rgba(0,0,0,0.35), 0 0 0 1px rgba(91,140,255,0.08);}
+  .card .stack span{transition:background .2s ease, color .2s ease;}
+  .card:hover .stack span{background:#222838; color:#B9C2D6;}
+  .card h3{font-size:15.5px; margin:0 0 8px; font-weight:600;}
+  .card p{color:var(--muted); font-size:13.8px; margin:0 0 12px;}
+  .card .stack{display:flex; flex-wrap:wrap; gap:6px;}
+  .card .stack span{font-size:11.5px; padding:3px 8px; border-radius:6px; background:#1B2029; color:#9AA2B1; font-family:'IBM Plex Mono', monospace;}
+
+  /* SIMPLE LIST ITEMS (circuits) */
+  .simple-list{display:flex; flex-direction:column; gap:10px;}
+  .simple-item{
+    display:flex; gap:14px; padding:14px 16px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; font-size:13.8px; color:var(--muted);
+  }
+  .simple-item .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); margin-top:7px; flex-shrink:0;}
+  .simple-item b{color:var(--ink); font-weight:600;}
+
+  /* EXPERIENCE */
+  .exp-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .exp-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:4px;}
+  .exp-top h3{margin:0; font-size:16px; font-weight:700;}
+  .exp-top .when{font-size:12.5px; color:var(--muted-dim); font-family:'IBM Plex Mono', monospace;}
+  .exp-role{color:var(--accent); font-size:13.5px; margin-bottom:12px; font-weight:500;}
+  .exp-card ul{margin:0; padding-left:18px; color:var(--muted); font-size:13.8px;}
+  .exp-card li{margin-bottom:6px;}
+
+  /* ACHIEVEMENTS */
+  .ach-grid{display:grid; gap:12px;}
+  @media (min-width:700px){ .ach-grid{grid-template-columns:repeat(3,1fr);} }
+  .ach-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px;}
+  .ach-card .medal{display:inline-block; font-size:11px; padding:3px 9px; border-radius:6px; background:var(--accent-soft); color:var(--accent); font-weight:600; margin-bottom:10px;}
+  .ach-card p{margin:0; font-size:13.8px; color:var(--ink);}
+
+  /* EDU + CERTS */
+  .edu-grid{display:grid; gap:14px;}
+  @media (min-width:700px){ .edu-grid{grid-template-columns:1fr 1fr;} }
+  .cert-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .cert-list li{
+    display:flex; align-items:center; gap:10px; font-size:13.8px; color:var(--muted);
+    padding:12px 14px; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  }
+  .cert-list li::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0;}
+
+  footer{padding:40px 0 60px; text-align:center; color:var(--muted-dim); font-size:12.5px;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:none;}
+
+  .simple-item, .ach-card, .cert-list li{
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s ease, background .25s ease;
+  }
+  .simple-item:hover, .ach-card:hover, .cert-list li:hover{
+    transform:translateY(-2px); border-color:#3B4258; background:var(--panel-hover);
+  }
+  .exp-card{transition:border-color .25s ease, transform .25s ease;}
+  .exp-card:hover{border-color:#3B4258; transform:translateY(-2px);}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<nav class="top">
+  <div class="wrap">
+    <div class="brand">Rohith Kondapaneni</div>
+    <div class="navlinks">
+      <a href="#skills">Skills</a>
+      <a href="https://www.linkedin.com/in/rohith-kondapaneni/details/projects/" target="_blank" rel="noopener">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="avatar-ring">RK</div>
+    <h1>Rohith Kondapaneni</h1>
+    <div class="role">Third-year B.Tech student — Internet of Things &amp; Embedded Systems, RVR &amp; JC College of Engineering</div>
+    <div class="contact-pills">
+      <a class="pill" href="mailto:rohith.kondapaneni6@gmail.com">rohith.kondapaneni6@gmail.com</a>
+      <a class="pill" href="tel:+918639968596">+91 86399 68596</a>
+      <a class="pill" href="https://www.linkedin.com/in/rohith-kondapaneni/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><h2>About</h2></div>
+    <p class="body-text">Hands-on experience in IoT, embedded systems, and robotics using ESP32, Arduino, Raspberry Pi, and sensors — across firmware, PCB/circuit design, and the cloud and app layers built around them. Currently looking for internship opportunities in IoT and embedded domains.</p>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="sec-head"><h2>Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-block">
+        <h4>Programming</h4>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">Embedded C</span><span class="tag">C++</span><span class="tag">JavaScript / Node.js</span></div>
+      </div>
+      <div class="skill-block">
+        <h4>Boards &amp; MCUs</h4>
+        <div class="tag-row"><span class="tag">ESP32</span><span class="tag">ESP8266</span><span class="tag">Arduino</span><span class="tag">Raspberry Pi 5</span><span class="tag">PIC</span><span class="tag">Seeed XIAO</span></div>
+      </div>
+      <div class="skill-block">
+        <h4>Protocols</h4>
+        <div class="tag-row"><span class="tag">UART</span><span class="tag">I2C</span><span class="tag">SPI</span><span class="tag">MQTT</span><span class="tag">HTTP</span><span class="tag">Wi-Fi</span><span class="tag">BLE</span><span class="tag">Zigbee</span><span class="tag">LoRa</span></div>
+      </div>
+      <div class="skill-block">
+        <h4>Prototyping &amp; Test</h4>
+        <div class="tag-row"><span class="tag">Breadboarding</span><span class="tag">PCB Design / EMC</span><span class="tag">Soldering / Rework</span><span class="tag">Multimeter</span><span class="tag">Logic Analyzer</span><span class="tag">Oscilloscope</span></div>
+      </div>
+      <div class="skill-block">
+        <h4>Platforms</h4>
+        <div class="tag-row"><span class="tag">Firebase</span><span class="tag">Blynk</span><span class="tag">Node-RED</span><span class="tag">ThingSpeak</span></div>
+      </div>
+      <div class="skill-block">
+        <h4>Tools</h4>
+        <div class="tag-row"><span class="tag">EasyEDA</span><span class="tag">KiCAD</span><span class="tag">Arduino IDE</span><span class="tag">GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iot-projects" class="reveal">
+    <div class="sec-head">
+      <h2>IoT &amp; Embedded Projects</h2>
+      <span class="count mono">09</span>
+      <span class="spacer"></span>
+      <a class="li-link" href="https://www.linkedin.com/in/rohith-kondapaneni/details/projects/" target="_blank" rel="noopener">
+        More on LinkedIn
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>Multi-Node ESP32 Macro Deck</h3>
+        <p>4-node ESP-NOW system — an ESP32-C6-LCD central controller driving a 64-LED WS2812B matrix node, a potentiometer brightness node, and a relay node. Expanded with Firebase sync, a Tkinter desktop app, and voice commands via Google STT.</p>
+        <div class="stack"><span>ESP32-C6</span><span>ESP32-C3</span><span>ESP-NOW</span><span>WS2812B</span><span>Firebase</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Cloud Relay Control System</h3>
+        <p>Two generations of a relay-based home automation controller: a self-hosted ESP32-S3 setup over MQTT/REST with a Kotlin Android app, and a newer ESP32-C3 version driven by Firebase Realtime Database.</p>
+        <div class="stack"><span>ESP32-S3</span><span>ESP32-C3</span><span>MQTT</span><span>Firebase</span><span>Kotlin</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Hand Gesture Laptop Control</h3>
+        <p>Windows laptop control using hand gestures — zoom, lock, shutdown, volume — built with OpenCV and MediaPipe's Tasks API.</p>
+        <div class="stack"><span>Python</span><span>OpenCV</span><span>MediaPipe</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Telegram Laptop Remote Control</h3>
+        <p>A Telegram bot for monitoring and controlling a Windows laptop remotely — CPU/GPU/RAM/disk/Wi-Fi/battery status, shutdown, restart, sleep, lock.</p>
+        <div class="stack"><span>Python</span><span>Telegram Bot API</span><span>Firebase</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Personal Voice AI Assistant</h3>
+        <p>Voice-controlled assistant that opens apps, plays music, and locks/shuts down the laptop, using faster-whisper for offline speech recognition, with an ESP32-C6 + INMP441 mic as hardware input.</p>
+        <div class="stack"><span>Python</span><span>faster-whisper</span><span>ESP32-C6</span><span>INMP441</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Smart Meeting Assistant</h3>
+        <p>ESP32-C6 + INMP441 mic device that records meeting audio and streams it to the cloud, producing a summary and action items.</p>
+        <div class="stack"><span>ESP32-C6</span><span>INMP441</span><span>Cloud STT</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Smart Extension Box</h3>
+        <p>ESP32-S3 and NodeMCU-based smart extension box for wireless appliance control, with a local Wi-Fi dashboard for live temperature monitoring.</p>
+        <div class="stack"><span>ESP32-S3</span><span>NodeMCU</span></div>
+      </div>
+
+      <div class="card">
+        <h3>IoT-Enabled Autonomous Robot</h3>
+        <p>Autonomous robot on a NodeMCU ESP8266 and Arduino Nano with obstacle avoidance, GPS tracking, GSM communication, and web/manual control.</p>
+        <div class="stack"><span>ESP8266</span><span>Arduino Nano</span><span>GPS</span><span>GSM</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Automated Plant Watering System</h3>
+        <p>Arduino Nano-based irrigation system with automatic pump control from soil moisture sensing.</p>
+        <div class="stack"><span>Arduino Nano</span><span>Soil Moisture Sensor</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="circuits" class="reveal">
+    <div class="sec-head"><h2>Circuit &amp; PCB Design</h2></div>
+    <div class="simple-list">
+      <div class="simple-item"><span class="dot"></span><span><b>Relay control board</b> — EasyEDA schematic with an AMS1117-3.3V regulator, S8050 NPN transistors, flyback diodes, and SRD-05VDC relay coils.</span></div>
+      <div class="simple-item"><span class="dot"></span><span><b>Li-ion battery protection circuit</b> — DW01A + FS8205A protection pair, LM393 comparator, TL431 reference, AO3401 P-MOSFET with Schottky bypass diode.</span></div>
+      <div class="simple-item"><span class="dot"></span><span><b>TI BQ25895 charger IC study</b> — pinout and I2C register work on the 28-pin buck-boost charger, for a wearable/IoT charging circuit.</span></div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <h3>LearnCorp</h3>
+        <span class="when mono">May 2025 – Jul 2025</span>
+      </div>
+      <div class="exp-role">Internet of Things (IoT) Intern · Remote</div>
+      <ul>
+        <li>Developed IoT applications using ESP32/ESP8266/Raspberry Pi with cloud dashboards.</li>
+        <li>Worked on automation, monitoring, and smart agriculture systems.</li>
+        <li>Built ESP32-based IoT solutions with Firebase for real-time data storage and communication.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="achievements" class="reveal">
+    <div class="sec-head"><h2>Achievements</h2></div>
+    <div class="ach-grid">
+      <div class="ach-card"><span class="medal">FINALIST</span><p>RūpaJña 2026 — National Level Prototype Challenge (top 45 of 200+ teams)</p></div>
+      <div class="ach-card"><span class="medal">2ND PLACE</span><p>Internet of Things Event, ColoriDo 2025</p></div>
+      <div class="ach-card"><span class="medal">2ND PLACE</span><p>Robo Race, MechMantra 2K25</p></div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="sec-head"><h2>Education &amp; Certifications</h2></div>
+    <div class="edu-grid">
+      <div class="exp-card">
+        <div class="exp-top"><h3>B.Tech, Internet of Things</h3><span class="when mono">2023 – 2027</span></div>
+        <p style="color:var(--muted); font-size:13.8px; margin:0;">RVR &amp; JC College of Engineering, Guntur — CGPA: 7.3/10</p>
+      </div>
+      <ul class="cert-list">
+        <li>LearnCorp IoT Internship</li>
+        <li>Android Developer Virtual Internship</li>
+        <li>NPTEL — Understanding Incubation &amp; Entrepreneurship (93%)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>rohith.kondapaneni6@gmail.com · +91 86399 68596</footer>
+
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e, i)=>{
+      if(e.isIntersecting){
+        e.target.style.transitionDelay = (i % 2) * 80 + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  sections.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
