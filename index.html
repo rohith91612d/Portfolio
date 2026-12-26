@@ -1,356 +1,471 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rohith Kondapaneni — Portfolio</title>
-<meta name="theme-color" content="#1F4B9C">
+<meta name="theme-color" content="#151515">
+<script>
+document.documentElement.classList.add('js');
+try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Looksmith: colour set 051 (Blueprint, Draft, Pencil yellow) */
-:root{--page:#1F4B9C;--text:#F3F7FF;--third:#FFD84D;--on-third:#1F4B9C;--soft:#2f59a5;--line:#5074b5;--quiet:#cad7ee;
---e:cubic-bezier(.2,.8,.2,1);--head:"Barlow Semi Condensed","Arial Narrow",sans-serif}
+/* Looksmith colour sets: 052 Soot, Nickel, Safety orange (dark) and 048 Silver, Blue black, Tangerine (light) */
+:root{color-scheme:dark;--page:#151515;--text:#E4E4E1;--third:#FF7A1A;--on-third:#151515;--soft:#1E1E1E;--up:#272727;--line:#353535;--quiet:#A5A5A2;
+--glass:rgba(38,38,38,.72);--rim:rgba(255,255,255,.09);--lamp:rgba(255,190,140,.10);
+--sh:0 1px 1px rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.22),0 28px 56px rgba(0,0,0,.28);
+--plate1:#303030;--plate2:#1f1f1f;--well:#0c0c0c;--pad1:#3b3b3b;--pad2:#292929;
+--e:cubic-bezier(.2,.8,.2,1);--spring:linear(0,.22 6%,.62 14%,.93 22%,1.07 30%,1.1 36%,1.05 46%,.99 58%,.985 68%,1)}
+[data-theme=light]{color-scheme:light;--page:#E3E7EC;--text:#111927;--third:#B93C0A;--on-third:#fff;--soft:#EFF2F5;--up:#FAFBFC;--line:#C3CAD3;--quiet:#465062;
+--glass:rgba(246,248,250,.74);--rim:rgba(255,255,255,.95);--lamp:rgba(255,255,255,.95);
+--sh:0 1px 1px rgba(28,42,64,.08),0 8px 16px rgba(28,42,64,.07),0 28px 56px rgba(28,42,64,.12);
+--plate1:#fff;--plate2:#E6EAEE;--well:#A9B2BD;--pad1:#fff;--pad2:#E9EDF1}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 "Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
-a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;background:var(--page)}
+body{margin:0;background:var(--page);color:var(--text);font:17px/1.55 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--third);outline-offset:3px}
 ::selection{background:var(--third);color:var(--on-third)}
 .wrap{max-width:1168px;margin:0 auto;padding:0 24px}
 
-.top{position:sticky;top:0;z-index:20;background:var(--page);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
-.brand{font:600 20px/1.2 var(--head);text-decoration:none;margin-right:auto;white-space:nowrap}
-.links{position:relative;display:flex;isolation:isolate;margin-right:-16px}
-.links a{padding:12px 16px;text-decoration:none;color:var(--quiet);white-space:nowrap;transition:color .25s}
+/* Bar: glass that tightens once you scroll (Looksmith: Header shrinks, Sliding marker) */
+.top{position:fixed;z-index:20;top:16px;left:0;right:0;margin:auto;width:min(1168px,100% - 32px);height:64px;padding:0 8px 0 14px;display:flex;align-items:center;gap:16px;border-radius:32px;transition:width .5s var(--e),height .5s var(--e)}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 var(--rim),var(--sh);opacity:0;transition:opacity .4s}
+.top.small{width:min(860px,100% - 32px);height:56px}.top.small::before{opacity:1}
+.brand{font-weight:600;text-decoration:none;margin-right:auto;white-space:nowrap;letter-spacing:-.01em}
+.links{position:relative;display:flex;isolation:isolate}
+.links a{padding:10px 14px;font-size:15px;text-decoration:none;color:var(--quiet);white-space:nowrap}
 .links a:hover,.links a.on{color:var(--text)}
-.marker{position:absolute;z-index:-1;left:0;top:4px;bottom:4px;width:0;border-radius:4px;background:var(--soft);transition:transform .4s var(--e),width .4s var(--e)}
+.marker{position:absolute;z-index:-1;left:0;top:2px;bottom:2px;width:0;border-radius:22px;background:color-mix(in srgb,var(--text) 11%,transparent);box-shadow:inset 0 1px 0 var(--rim);transition:transform .5s var(--spring),width .4s var(--e)}
+/* Looksmith: Day and night */
+.sky{height:48px;display:grid;place-items:center;border-radius:24px;padding:0 6px}
+.sky i{position:relative;display:block;width:60px;height:32px;border-radius:16px;background:#7cc0ea;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.28);transition:background .5s}
+.sky b{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe48a,#ffc12e);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .6s var(--spring),background .4s}
+.sky b::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .4s;background:radial-gradient(circle at 36% 36%,#aaa8b8 0 3px,transparent 3.6px),radial-gradient(circle at 66% 60%,#aaa8b8 0 4px,transparent 4.6px),radial-gradient(circle at 38% 74%,#aaa8b8 0 2px,transparent 2.6px)}
+.sky i::before{content:"";position:absolute;right:5px;bottom:-5px;width:22px;height:13px;border-radius:9px;background:#fff;box-shadow:-9px 4px 0 #fff;transition:transform .5s var(--e)}
+.sky i::after{content:"";position:absolute;left:7px;top:6px;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:9px 9px #fff,18px 2px #fff,4px 17px #fff,17px 17px #fff;opacity:0;transition:opacity .5s}
+[data-theme=dark] .sky i{background:#23264a}[data-theme=dark] .sky b{transform:translateX(28px);background:radial-gradient(circle at 35% 30%,#fff,#d5d3df)}
+[data-theme=dark] .sky b::after,[data-theme=dark] .sky i::after{opacity:1}[data-theme=dark] .sky i::before{transform:translateY(24px)}
 
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
-h1{font:600 clamp(52px,7.4vw,96px)/.94 var(--head);letter-spacing:-.02em}
-.role{margin:24px 0 32px;font-size:20px;color:var(--quiet);max-width:34ch;text-wrap:pretty}
-.main{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:4px;background:var(--third);color:var(--on-third);font-weight:600;text-decoration:none;transition:transform .2s var(--e)}
-.main:active,.filters button:active,.copy:active{transform:scale(.96)}
-.contact{margin-top:24px;display:grid;gap:0;justify-items:start}
-.contact li{display:flex;align-items:center;min-height:48px;gap:4px}
-.contact a{text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:1px;overflow-wrap:anywhere;padding:8px 0}
-.contact a:hover,.card-link:hover,.more:hover{text-decoration-color:var(--third)}
+main{position:relative;z-index:1;background:radial-gradient(900px 720px at 82% 120px,var(--lamp),transparent 70%) no-repeat,var(--page);border-radius:0 0 40px 40px;box-shadow:0 24px 60px rgba(0,0,0,.28);padding-bottom:32px}
+
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;min-height:min(100svh,860px);padding-top:112px;padding-bottom:64px}
+h1{font-size:clamp(46px,7.3vw,96px);font-weight:600;line-height:1;letter-spacing:-.045em;margin-left:-.05em}
+h1 span{display:block;overflow:hidden;padding:0 .06em .16em;margin-bottom:-.13em}h1 i{display:block;font-style:normal}
+.role{margin:28px 0 36px;font-size:20px;color:var(--quiet);max-width:38ch;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:26px;font-weight:500;text-decoration:none;background:linear-gradient(var(--up),var(--soft));box-shadow:inset 0 1px 0 var(--rim),var(--sh);transition:transform .35s var(--spring)}
+.btn.main{background:var(--third);color:var(--on-third);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.16),var(--sh)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96);transition-duration:.1s}
+.ar{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Portrait: the site lights the photo (Looksmith: Glossy tilt) */
+.me{position:relative;width:420px;margin:0 0 28px 44px;perspective:1100px}
+.photo{position:relative;height:500px;border-radius:44px;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--e);
+background:radial-gradient(300px 300px at 50% 42%,#8a4a20,transparent 72%),linear-gradient(#2b2623,#1a1817);box-shadow:0 2px 3px rgba(0,0,0,.22),0 18px 30px rgba(0,0,0,.2),0 50px 80px rgba(0,0,0,.3)}
+[data-theme=light] .photo{background:radial-gradient(330px 330px at 50% 40%,#fff,transparent 74%),linear-gradient(#dfe5eb,#c3ccd6);box-shadow:0 2px 3px rgba(28,42,64,.16),0 18px 30px rgba(28,42,64,.13),0 50px 80px rgba(28,42,64,.2)}
+.photo img{position:absolute;left:50%;bottom:-1px;width:112%;max-width:none;height:auto;transform:translateX(calc(-50% + var(--mx,0px)));transition:transform .5s var(--e);filter:brightness(.93)}
+[data-theme=light] .photo img{filter:none}
+.photo::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(340px circle at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.photo::after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 1px var(--rim),inset 0 0 0 1px rgba(255,255,255,.05);pointer-events:none}
+.face{width:36px;height:36px;border-radius:50%;overflow:hidden;position:relative;flex:none;margin-right:-6px;background:radial-gradient(circle at 50% 35%,#a65a28,#2b2623)}
+[data-theme=light] .face{background:radial-gradient(circle at 50% 35%,#fff,#b9c3ce)}
+.face img{position:absolute;width:54px;left:-9px;top:1px;height:auto}
+/* Wall switch (from Looksmith: Rocker) */
+.plate{position:absolute;z-index:2;left:-56px;bottom:-28px;width:136px;height:188px;border-radius:30px;display:grid;place-items:center;padding-bottom:12px;background:linear-gradient(165deg,var(--plate1),var(--plate2));box-shadow:inset 0 1.5px 1px var(--rim),inset 0 -2px 3px rgba(0,0,0,.14),0 2px 3px rgba(0,0,0,.25),0 14px 24px rgba(0,0,0,.28),0 34px 50px rgba(0,0,0,.3)}
+[data-theme=light] .plate{box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 3px rgba(28,42,64,.1),0 2px 3px rgba(28,42,64,.18),0 14px 24px rgba(28,42,64,.18),0 34px 50px rgba(28,42,64,.2)}
+.rocker{position:relative;width:80px;height:128px;padding:5px;border-radius:19px;background:var(--well);box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 var(--rim);perspective:380px}
+[data-theme=light] .rocker{box-shadow:inset 0 2px 5px rgba(28,42,64,.45),0 1px 0 #fff}
+.paddle{position:relative;display:block;height:100%;border-radius:15px;overflow:hidden;background:linear-gradient(var(--pad1),var(--pad2));transform:rotateX(-14deg);transition:transform .38s var(--spring);box-shadow:inset 0 1.5px 1px var(--rim),inset 0 -1.5px 2px rgba(0,0,0,.25)}
+.rocker.up .paddle{transform:rotateX(14deg)}
+.rocker:active .paddle{transform:rotateX(0)}
+.paddle::before,.paddle::after{content:"";position:absolute;inset:0;transition:opacity .3s}
+.paddle::before{background:linear-gradient(rgba(255,255,255,.12),transparent 46%,rgba(0,0,0,.34) 54%,rgba(0,0,0,.1))}
+.paddle::after{background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.05) 46%,rgba(255,255,255,.7) 54%,transparent);opacity:0}
+.rocker.up .paddle::before{opacity:0}.rocker.up .paddle::after{opacity:1}
+.mk{position:absolute;z-index:1;left:50%;translate:-50% 0;border:0 solid var(--quiet);opacity:.75}
+.mk.a{top:20px;width:2.5px;height:13px;background:var(--quiet);border-radius:2px}.mk.b{bottom:18px;width:13px;height:13px;border-width:2.5px;border-radius:50%}
+.led{position:absolute;bottom:13px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ff8a2b;box-shadow:0 0 6px 1px rgba(255,130,40,.9),0 0 26px 8px rgba(255,122,26,.42);transition:background .3s,box-shadow .3s}
+[data-theme=light] .led{background:#b9c0c9;box-shadow:inset 0 1px 2px rgba(28,42,64,.45)}
+
+section.wrap{padding-top:96px;padding-bottom:96px}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
+/* Looksmith: Text fills in */
+.fill{font-size:clamp(26px,3.9vw,46px);line-height:1.22;font-weight:500;letter-spacing:-.03em;max-width:25em;text-wrap:pretty}
+.split{display:grid;grid-template-columns:300px 1fr;gap:36px 56px}
+.rows>div{display:grid;grid-template-columns:190px 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.rows>div:first-child{border-top:0;padding-top:10px}
+dt{font-weight:500}.tags{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--quiet)}
+
+.phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px}
+/* Looksmith: Cards glide when filtered */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px}
+.filters button{min-height:46px;padding:0 18px;border-radius:23px;font-size:15px;color:var(--quiet);box-shadow:inset 0 0 0 1px var(--line);transition:transform .35s var(--spring)}
+.filters button:hover{color:var(--text)}.filters button:active{transform:scale(.95);transition-duration:.1s}
+.filters button span{margin-left:4px;font-variant-numeric:tabular-nums}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--text);color:var(--page);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* Looksmith: Light follows the border, Grow the same card */
+.card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:24px;background:linear-gradient(var(--up),var(--soft) 60%);box-shadow:inset 0 1px 0 var(--rim),var(--sh)}
+.card.off{display:none}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),var(--third),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:focus-within::before{opacity:1}@media(hover:hover){.card:hover::before{opacity:1}}
+.card h3 button{letter-spacing:inherit;font-weight:inherit}.card h3 button::after{content:"";position:absolute;inset:0;border-radius:24px;z-index:1}
+.card h3 button:focus-visible{outline:0}.card h3 button:focus-visible::after{outline:3px solid var(--third);outline-offset:3px}
+.card p{color:var(--quiet);font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card .tags{margin-top:auto;padding-top:10px;font-size:14px;gap:2px 14px;color:var(--text)}
+
+dialog{width:min(660px,100% - 32px);max-height:calc(100dvh - 48px);margin:auto;padding:40px;border:0;border-radius:32px;color:var(--text);background:linear-gradient(var(--up),var(--soft) 60%);box-shadow:inset 0 1px 0 var(--rim),0 40px 120px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(8,10,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog h3{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.03em;padding-right:56px;width:fit-content}
+dialog p{margin:20px 0 24px;font-size:19px;text-wrap:pretty}dialog .btn{margin-top:28px}dialog .btn[hidden]{display:none}
+.x{position:absolute;right:20px;top:20px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 10%,transparent);transition:transform .35s var(--spring)}.x:hover{transform:rotate(90deg)}
+.x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+/* Looksmith: Stacking cards */
+.stack{display:grid;gap:40px;margin-top:40px}
+.sheet{position:sticky;top:calc(96px + var(--i)*20px);min-height:300px;padding:40px;border-radius:32px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;background:linear-gradient(var(--up),var(--soft) 70%);box-shadow:inset 0 1px 0 var(--rim),0 -10px 30px rgba(0,0,0,.12),var(--sh);transform-origin:50% 0}
+.sheet h3{font-size:clamp(28px,4.4vw,48px);line-height:1.08;letter-spacing:-.035em}.sheet p{font-size:19px;color:var(--quiet);max-width:58ch}
+
+.job>p{color:var(--quiet);margin-top:4px}
+.job ul{margin-top:20px;padding-left:20px;list-style:disc;max-width:60ch}.job li{margin-top:10px}.job li::marker{color:var(--third)}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.wins b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;margin-bottom:8px}.wins span{color:var(--quiet)}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px}
+.certs li{padding:14px 0;border-top:1px solid var(--line)}.certs li:first-child{border-top:0;padding-top:0}
+
+/* Looksmith: Curtain footer */
+footer{position:sticky;bottom:0;z-index:0;padding:88px 0 64px}
+footer ul{margin-top:28px;display:grid;justify-items:start}
+footer li{display:flex;align-items:center;min-height:56px;font-size:clamp(18px,2.6vw,26px);letter-spacing:-.02em}
+footer li a{text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:6px;overflow-wrap:anywhere}footer li a:hover{text-decoration-color:var(--third)}
 /* Looksmith: Copy */
-.copy{width:48px;height:48px;display:grid;place-items:center;color:var(--quiet);transition:transform .25s var(--e),color .25s}
-.copy:hover{color:var(--text)}.copy.on{color:var(--third)}
+.copy{width:48px;height:48px;flex:none;display:grid;place-items:center;color:var(--quiet)}.copy:hover{color:var(--text)}.copy.on{color:var(--third)}
 .copy svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .copy svg *{transform-box:fill-box;transform-origin:center;transition:transform .4s var(--e),opacity .25s,stroke-dashoffset .35s var(--e)}
-.copy .ck{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-.copy.on .ck{stroke-dashoffset:0;opacity:1;transition-delay:.18s;transform:translate(3px,-3px)}
+.copy .ck{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.copy.on .ck{stroke-dashoffset:0;opacity:1;transition-delay:.18s;transform:translate(3px,-3px)}
 .copy.on .r1{transform:translate(3px,-3px) scale(1.14)}.copy.on .r2{transform:translate(-7px,7px);opacity:0}
-/* Looksmith: Lamp on dots, drawn as a perfboard */
-.board{aspect-ratio:17/13;border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:pan-y}
-.board canvas{display:block;width:100%;height:100%}
 
-section{border-top:1px solid var(--line)}
-section>.wrap{padding-top:64px;padding-bottom:72px}
-.split{display:grid;grid-template-columns:260px 1fr;gap:32px 56px}
-h2{font:600 32px/1.15 var(--head);letter-spacing:-.01em;text-wrap:balance}
-h3{font:600 21px/1.2 var(--head)}
-.lead{font-size:20px;max-width:58ch;text-wrap:pretty}
-.rows>div{display:grid;grid-template-columns:200px 1fr;gap:8px 24px;padding:20px 0;border-top:1px solid var(--line)}
-.rows>div:first-child{border-top:0;padding-top:4px}.rows>div:last-child{padding-bottom:0}
-dt{font-weight:600}dd{color:var(--quiet);max-width:62ch}
-.tags{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;color:var(--quiet)}
-
-.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
-.more{display:inline-flex;align-items:center;gap:6px;min-height:48px;text-decoration-color:var(--line);text-underline-offset:5px}
-.more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* Looksmith: Cards glide when filtered */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
-.filters button{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:4px;transition:background .2s,color .2s,transform .2s var(--e)}
-.filters button span{color:var(--quiet);margin-left:4px;font-variant-numeric:tabular-nums}
-.filters button:hover{background:var(--soft)}
-.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--text);color:var(--page);border-color:var(--text)}
-.filters [aria-pressed=true] span{color:inherit}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start}
-.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;background:var(--soft);border-radius:8px}
-.card.off{display:none}
-.card p{color:var(--text);text-wrap:pretty}
-.card .tags{margin-top:auto;padding-top:8px;font-size:14px;gap:2px 14px}
-.card-link{font-weight:600;text-decoration-color:var(--line);text-underline-offset:5px;padding:4px 0}
-
-.when{color:var(--quiet)}
-.job p{color:var(--quiet);margin-top:4px}
-.job ul{margin-top:16px;padding-left:20px;list-style:disc;max-width:62ch}.job li{margin-top:8px}.job li::marker{color:var(--quiet)}
-.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.wins b{display:block;font:600 28px/1.2 var(--head);margin-bottom:8px}.wins span{color:var(--quiet)}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px}
-.edu .job+div h3{margin-bottom:4px}
-.certs li{padding:12px 0;border-top:1px solid var(--line)}.certs li:first-child{border-top:0;padding-top:0}
-footer{border-top:1px solid var(--line);color:var(--quiet)}footer .wrap{padding-top:32px;padding-bottom:48px}
-
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.hero{gap:40px}}
-@media(max-width:760px){
- html{scroll-padding-top:120px}
- .wrap{padding:0 20px}
- .top .wrap{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
- .links{overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 4px}.links::-webkit-scrollbar{display:none}
- .hero{grid-template-columns:1fr;gap:32px;padding-top:24px;padding-bottom:56px}
- .board{order:-1;width:100%;max-width:360px}
- section>.wrap{padding-top:48px;padding-bottom:56px}
- .grid,.wins,.edu{grid-template-columns:1fr}.wins{gap:24px}
- .rows>div{grid-template-columns:1fr}
- .role{font-size:18px}.lead{font-size:18px}
+/* Arrivals (Looksmith: Lines rise, Blur in) */
+@media(prefers-reduced-motion:no-preference){
+ .js h1 i{animation:rise .9s var(--e) both}.js h1 span+span i{animation-delay:.09s}
+ .js .role,.js .acts{animation:soft .8s .28s var(--e) both}.js .acts{animation-delay:.38s}.js .me{animation:drop 1s .2s var(--e) both}
+ .js .rv.wait{opacity:0;transform:translateY(28px);filter:blur(7px)}
+ .js .rv.go{transition:opacity .7s var(--d,0s) var(--e),transform .7s var(--d,0s) var(--e),filter .7s var(--d,0s) var(--e)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}}
+@keyframes rise{from{transform:translateY(110%)}}
+@keyframes soft{from{opacity:0;transform:translateY(20px);filter:blur(6px)}}
+@keyframes drop{from{opacity:0;transform:translateY(36px) scale(.95)}}
+
+/* Page changes */
+.ink::view-transition-old(root),.ink::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(card),::view-transition-group(ctitle){animation-duration:.5s;animation-timing-function:cubic-bezier(.25,1,.3,1)}
+::view-transition-old(card),::view-transition-new(card){height:100%;width:100%;object-fit:cover;object-position:0 0;overflow:clip;border-radius:28px;animation-duration:.3s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.hero{gap:32px}.me{width:330px}.photo{height:410px}}
+@media(max-width:760px){
+ body{font-size:16px}.wrap{padding:0 20px}html{scroll-padding-top:80px}
+ .top,.top.small{height:56px;top:10px;width:calc(100% - 20px);padding-left:10px}
+ .links{position:fixed;z-index:21;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom));padding:4px;border-radius:28px;max-width:calc(100% - 16px);background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 var(--rim),var(--sh);overflow-x:auto;scrollbar-width:none}
+ .links a{font-size:14px;padding:13px 9px}.marker{top:4px;bottom:4px}
+ .hero{grid-template-columns:1fr;padding-top:104px;padding-bottom:40px;gap:48px;min-height:0}
+ .role{font-size:18px;margin:20px 0 28px}.me{width:auto;max-width:360px;margin:0 0 28px 20px}.photo{height:400px;border-radius:36px}.plate{left:-20px}
+ section.wrap{padding-top:60px;padding-bottom:60px}.grid,.wins,.edu{grid-template-columns:1fr}.wins{gap:24px}.rows>div{grid-template-columns:1fr}
+ .sheet{padding:28px;min-height:260px;top:calc(80px + var(--i)*14px)}.sheet p{font-size:17px}
+ dialog{padding:28px}footer{padding:64px 0 120px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
 
 <nav class="top" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top">Rohith Kondapaneni</a>
-    <div class="links"><i class="marker"></i><a href="#skills">Skills</a><a href="#iot-projects">Projects</a><a href="#circuits">Circuits</a><a href="#experience">Experience</a><a href="#education">Education</a></div>
-  </div>
+  <span class="face"><img src="rohith.webp" alt="" width="960" height="960"></span>
+  <a class="brand" href="#top">Rohith Kondapaneni</a>
+  <button type="button" class="sky" role="switch" aria-label="Dark theme"><i><b></b></i></button>
 </nav>
 
 <main id="top">
   <header class="hero wrap">
     <div>
-      <h1>Rohith Kondapaneni</h1>
+      <h1 aria-label="Rohith Kondapaneni"><span><i>Rohith</i></span><span><i>Kondapaneni</i></span></h1>
       <p class="role">Fourth-year B.Tech student — Internet of Things &amp; Embedded Systems, RVR &amp; JC College of Engineering</p>
-      <a class="main" href="mailto:rohith.kondapaneni6@gmail.com">Email me</a>
-      <ul class="contact">
-        <li><a href="mailto:rohith.kondapaneni6@gmail.com">rohith.kondapaneni6@gmail.com</a><button type="button" class="copy" data-copy="rohith.kondapaneni6@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="r1" x="9" y="15" width="22" height="24" rx="5"/><path class="r2" d="M18 9h16a5 5 0 0 1 5 5v18"/><path class="ck" pathLength="1" d="M14 27l5 5 8-10"/></svg></button></li>
-        <li><a href="tel:+918639968596">+91 86399 68596</a><button type="button" class="copy" data-copy="+91 86399 68596" aria-label="Copy phone number"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="r1" x="9" y="15" width="22" height="24" rx="5"/><path class="r2" d="M18 9h16a5 5 0 0 1 5 5v18"/><path class="ck" pathLength="1" d="M14 27l5 5 8-10"/></svg></button></li>
-        <li><a href="https://www.linkedin.com/in/rohith-kondapaneni/" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
+      <div class="acts">
+        <a class="btn main" href="mailto:rohith.kondapaneni6@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/rohith-kondapaneni/" target="_blank" rel="noopener">LinkedIn <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
     </div>
-    <div class="board" role="img" aria-label="Dot matrix board showing the initials R K"><canvas></canvas></div>
+    <div class="me"><div class="photo"><img src="rohith.webp" alt="Portrait of Rohith Kondapaneni" width="960" height="960" fetchpriority="high"></div>
+    <div class="plate"><button type="button" class="rocker" role="switch" aria-label="Page light"><span class="paddle"><i class="mk a"></i><i class="mk b"></i></span></button><i class="led"></i></div></div>
   </header>
 
-  <section id="about"><div class="wrap split">
-    <h2>About</h2>
-    <p class="lead">Hands-on experience in IoT, embedded systems, and robotics using ESP32, Arduino, Raspberry Pi, and sensors — across firmware, PCB/circuit design, and the cloud and app layers built around them. Currently looking for internship opportunities in IoT and embedded domains.</p>
-  </div></section>
+  <section id="about" class="wrap"><p class="fill">Hands-on experience in IoT, embedded systems, and robotics using ESP32, Arduino, Raspberry Pi, and sensors — across firmware, PCB/circuit design, and the cloud and app layers built around them. Currently looking for internship opportunities in IoT and embedded domains.</p></section>
 
-  <section id="skills"><div class="wrap split">
-    <h2>Skills</h2>
+  <section id="skills" class="wrap split">
+    <h2 class="rv">Skills</h2>
     <dl class="rows">
-      <div><dt>Programming</dt><dd><ul class="tags"><li>Python</li><li>Embedded C</li><li>C++</li><li>JavaScript / Node.js</li></ul></dd></div>
-      <div><dt>Boards &amp; MCUs</dt><dd><ul class="tags"><li>ESP32</li><li>ESP8266</li><li>Arduino</li><li>Raspberry Pi 5</li><li>PIC</li><li>Seeed XIAO</li></ul></dd></div>
-      <div><dt>Protocols</dt><dd><ul class="tags"><li>UART</li><li>I2C</li><li>SPI</li><li>MQTT</li><li>HTTP</li><li>Wi-Fi</li><li>BLE</li><li>Zigbee</li><li>LoRa</li></ul></dd></div>
-      <div><dt>Prototyping &amp; Test</dt><dd><ul class="tags"><li>Breadboarding</li><li>PCB Design / EMC</li><li>Soldering / Rework</li><li>Multimeter</li><li>Logic Analyzer</li><li>Oscilloscope</li></ul></dd></div>
-      <div><dt>Platforms</dt><dd><ul class="tags"><li>Firebase</li><li>Blynk</li><li>Node-RED</li><li>ThingSpeak</li></ul></dd></div>
-      <div><dt>Tools</dt><dd><ul class="tags"><li>EasyEDA</li><li>KiCAD</li><li>Arduino IDE</li><li>GitHub</li></ul></dd></div>
+      <div class="rv"><dt>Programming</dt><dd><ul class="tags"><li>Python</li><li>Embedded C</li><li>C++</li><li>JavaScript / Node.js</li></ul></dd></div>
+      <div class="rv"><dt>Boards &amp; MCUs</dt><dd><ul class="tags"><li>ESP32</li><li>ESP8266</li><li>Arduino</li><li>Raspberry Pi 5</li><li>PIC</li><li>Seeed XIAO</li></ul></dd></div>
+      <div class="rv"><dt>Protocols</dt><dd><ul class="tags"><li>UART</li><li>I2C</li><li>SPI</li><li>MQTT</li><li>HTTP</li><li>Wi-Fi</li><li>BLE</li><li>Zigbee</li><li>LoRa</li></ul></dd></div>
+      <div class="rv"><dt>Prototyping &amp; Test</dt><dd><ul class="tags"><li>Breadboarding</li><li>PCB Design / EMC</li><li>Soldering / Rework</li><li>Multimeter</li><li>Logic Analyzer</li><li>Oscilloscope</li></ul></dd></div>
+      <div class="rv"><dt>Platforms</dt><dd><ul class="tags"><li>Firebase</li><li>Blynk</li><li>Node-RED</li><li>ThingSpeak</li></ul></dd></div>
+      <div class="rv"><dt>Tools</dt><dd><ul class="tags"><li>EasyEDA</li><li>KiCAD</li><li>Arduino IDE</li><li>GitHub</li></ul></dd></div>
     </dl>
-  </div></section>
+  </section>
 
-  <section id="iot-projects"><div class="wrap">
-    <div class="phead">
+  <section id="iot-projects" class="wrap">
+    <div class="phead rv">
       <h2>IoT &amp; Embedded Projects</h2>
-      <a class="more" href="https://www.linkedin.com/in/rohith-kondapaneni/details/projects/" target="_blank" rel="noopener">More on LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/rohith-kondapaneni/details/projects/" target="_blank" rel="noopener">More on LinkedIn <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
     <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All <span>15</span></button><button type="button" data-f="home" aria-pressed="false">Home automation <span>4</span></button><button type="button" data-f="desk" aria-pressed="false">Desk and PC <span>6</span></button><button type="button" data-f="ai" aria-pressed="false">AI and voice <span>4</span></button><button type="button" data-f="robots" aria-pressed="false">Robots and vehicles <span>2</span></button><button type="button" data-f="software" aria-pressed="false">Software <span>3</span></button></div>
     <div class="grid">
-      <article class="card" data-k="home">
-        <h3>HomeNode Smart Home</h3>
+      <article class="card rv" data-k="home">
+        <h3><button type="button" aria-haspopup="dialog">HomeNode Smart Home</button></h3>
         <p>Plug-and-play smart home system: flash one firmware on any ESP32, then add rooms, devices and automations from the app. Rules run on the nodes themselves, with a Kotlin Android app, a web dashboard, a touch panel, sensor history and a local Wi-Fi mode.</p>
         <ul class="tags"><li>ESP32-C3</li><li>ESP32-S3</li><li>Firebase</li><li>Kotlin</li><li>Node.js</li></ul>
       </article>
-      <article class="card" data-k="desk">
-        <h3>PicoDeck USB Macro Deck</h3>
+      <article class="card rv" data-k="desk" data-url="https://github.com/rohith91612d/pico-macro-deck">
+        <h3><button type="button" aria-haspopup="dialog">PicoDeck USB Macro Deck</button></h3>
         <p>9-key macro deck on a Raspberry Pi Pico, hand-wired on perfboard. Macros are saved on the device, an OLED shows live CPU, GPU, RAM and network stats, and keys are set up from a browser-based configurator.</p>
-        <a class="card-link" href="https://github.com/rohith91612d/pico-macro-deck" target="_blank" rel="noopener">View on GitHub</a>
         <ul class="tags"><li>Raspberry Pi Pico</li><li>CircuitPython</li><li>SSD1306</li><li>Web Serial</li><li>Python</li></ul>
       </article>
-      <article class="card" data-k="desk">
-        <h3>Desk Buddy</h3>
+      <article class="card rv" data-k="desk">
+        <h3><button type="button" aria-haspopup="dialog">Desk Buddy</button></h3>
         <p>ESP32-C6 desk companion with a 1.47&quot; display, touch switch and servo. Shows tasks, the time and a focus timer, with an animated face whose expression changes with how the day is going.</p>
         <ul class="tags"><li>ESP32-C6</li><li>ST7789</li><li>Servo</li><li>Touch</li></ul>
       </article>
-      <article class="card" data-k="ai robots">
-        <h3>AI &amp; IoT Smart Helmet</h3>
+      <article class="card rv" data-k="ai robots">
+        <h3><button type="button" aria-haspopup="dialog">AI &amp; IoT Smart Helmet</button></h3>
         <p>Four-member college team project, in progress. Raspberry Pi 5 helmet system designed for rider identification, alcohol detection with ignition lock, accident detection with emergency calls, and guardian alerts through a mobile app.</p>
         <ul class="tags"><li>Raspberry Pi 5</li><li>Computer Vision</li><li>Sensors</li><li>Team project</li></ul>
       </article>
-      <article class="card" data-k="desk">
-        <h3>SecureKey Touch Panel</h3>
+      <article class="card rv" data-k="desk">
+        <h3><button type="button" aria-haspopup="dialog">SecureKey Touch Panel</button></h3>
         <p>Customised build of the open-source SecureKey password manager by Shubh Jaiswal, running on an ESP32-S3 AMOLED touch display and extended with ESP-NOW relay control.</p>
         <ul class="tags"><li>ESP32-S3</li><li>AMOLED</li><li>ESP-NOW</li></ul>
       </article>
-      <article class="card" data-k="software">
-        <h3>Looksmith Design Library</h3>
+      <article class="card rv" data-k="software">
+        <h3><button type="button" aria-haspopup="dialog">Looksmith Design Library</button></h3>
         <p>Searchable library of 4,941 UI pieces with working code, packaged as a plugin and MCP server for AI apps. Combines 1,207 pieces of its own with 3,734 open-source designs by Uiverse makers.</p>
         <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>MCP</li><li>HTML / CSS</li></ul>
       </article>
-      <article class="card" data-k="desk">
-        <h3>Multi-Node ESP32 Macro Deck</h3>
+      <article class="card rv" data-k="desk">
+        <h3><button type="button" aria-haspopup="dialog">Multi-Node ESP32 Macro Deck</button></h3>
         <p>4-node ESP-NOW system — an ESP32-C6-LCD central controller driving a 64-LED WS2812B matrix node, a potentiometer brightness node, and a relay node. Expanded with Firebase sync, a Tkinter desktop app, and voice commands via Google STT.</p>
         <ul class="tags"><li>ESP32-C6</li><li>ESP32-C3</li><li>ESP-NOW</li><li>WS2812B</li><li>Firebase</li></ul>
       </article>
-      <article class="card" data-k="home">
-        <h3>Cloud Relay Control System</h3>
+      <article class="card rv" data-k="home">
+        <h3><button type="button" aria-haspopup="dialog">Cloud Relay Control System</button></h3>
         <p>Two generations of a relay-based home automation controller: a self-hosted ESP32-S3 setup over MQTT/REST with a Kotlin Android app, and a newer ESP32-C3 version driven by Firebase Realtime Database.</p>
         <ul class="tags"><li>ESP32-S3</li><li>ESP32-C3</li><li>MQTT</li><li>Firebase</li><li>Kotlin</li></ul>
       </article>
-      <article class="card" data-k="desk ai software">
-        <h3>Hand Gesture Laptop Control</h3>
+      <article class="card rv" data-k="desk ai software">
+        <h3><button type="button" aria-haspopup="dialog">Hand Gesture Laptop Control</button></h3>
         <p>Windows laptop control using hand gestures — zoom, lock, shutdown, volume — built with OpenCV and MediaPipe's Tasks API.</p>
         <ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
       </article>
-      <article class="card" data-k="desk software">
-        <h3>Telegram Laptop Remote Control</h3>
+      <article class="card rv" data-k="desk software">
+        <h3><button type="button" aria-haspopup="dialog">Telegram Laptop Remote Control</button></h3>
         <p>A Telegram bot for monitoring and controlling a Windows laptop remotely — CPU/GPU/RAM/disk/Wi-Fi/battery status, shutdown, restart, sleep, lock.</p>
         <ul class="tags"><li>Python</li><li>Telegram Bot API</li><li>Firebase</li></ul>
       </article>
-      <article class="card" data-k="ai">
-        <h3>Personal Voice AI Assistant</h3>
+      <article class="card rv" data-k="ai">
+        <h3><button type="button" aria-haspopup="dialog">Personal Voice AI Assistant</button></h3>
         <p>Voice-controlled assistant that opens apps, plays music, and locks/shuts down the laptop, using faster-whisper for offline speech recognition, with an ESP32-C6 + INMP441 mic as hardware input.</p>
         <ul class="tags"><li>Python</li><li>faster-whisper</li><li>ESP32-C6</li><li>INMP441</li></ul>
       </article>
-      <article class="card" data-k="ai">
-        <h3>Smart Meeting Assistant</h3>
+      <article class="card rv" data-k="ai">
+        <h3><button type="button" aria-haspopup="dialog">Smart Meeting Assistant</button></h3>
         <p>ESP32-C6 + INMP441 mic device that records meeting audio and streams it to the cloud, producing a summary and action items.</p>
         <ul class="tags"><li>ESP32-C6</li><li>INMP441</li><li>Cloud STT</li></ul>
       </article>
-      <article class="card" data-k="home">
-        <h3>Smart Extension Box</h3>
+      <article class="card rv" data-k="home">
+        <h3><button type="button" aria-haspopup="dialog">Smart Extension Box</button></h3>
         <p>ESP32-S3 and NodeMCU-based smart extension box for wireless appliance control, with a local Wi-Fi dashboard for live temperature monitoring.</p>
         <ul class="tags"><li>ESP32-S3</li><li>NodeMCU</li></ul>
       </article>
-      <article class="card" data-k="robots">
-        <h3>IoT-Enabled Autonomous Robot</h3>
+      <article class="card rv" data-k="robots">
+        <h3><button type="button" aria-haspopup="dialog">IoT-Enabled Autonomous Robot</button></h3>
         <p>Autonomous robot on a NodeMCU ESP8266 and Arduino Nano with obstacle avoidance, GPS tracking, GSM communication, and web/manual control.</p>
         <ul class="tags"><li>ESP8266</li><li>Arduino Nano</li><li>GPS</li><li>GSM</li></ul>
       </article>
-      <article class="card" data-k="home">
-        <h3>Automated Plant Watering System</h3>
+      <article class="card rv" data-k="home">
+        <h3><button type="button" aria-haspopup="dialog">Automated Plant Watering System</button></h3>
         <p>Arduino Nano-based irrigation system with automatic pump control from soil moisture sensing.</p>
         <ul class="tags"><li>Arduino Nano</li><li>Soil Moisture Sensor</li></ul>
       </article>
     </div>
-  </div></section>
+  </section>
 
-  <section id="circuits"><div class="wrap split">
-    <h2>Circuit &amp; PCB Design</h2>
-    <dl class="rows">
-      <div><dt>Relay control board</dt><dd>EasyEDA schematic with an AMS1117-3.3V regulator, S8050 NPN transistors, flyback diodes, and SRD-05VDC relay coils.</dd></div>
-      <div><dt>Li-ion battery protection circuit</dt><dd>DW01A + FS8205A protection pair, LM393 comparator, TL431 reference, AO3401 P-MOSFET with Schottky bypass diode.</dd></div>
-      <div><dt>TI BQ25895 charger IC study</dt><dd>Pinout and I2C register work on the 28-pin buck-boost charger, for a wearable/IoT charging circuit.</dd></div>
-    </dl>
-  </div></section>
+  <section id="circuits" class="wrap">
+    <h2 class="rv">Circuit &amp; PCB Design</h2>
+    <div class="stack">
+      <article class="sheet" style="--i:0"><h3>Relay control board</h3><p>EasyEDA schematic with an AMS1117-3.3V regulator, S8050 NPN transistors, flyback diodes, and SRD-05VDC relay coils.</p></article>
+      <article class="sheet" style="--i:1"><h3>Li-ion battery protection circuit</h3><p>DW01A + FS8205A protection pair, LM393 comparator, TL431 reference, AO3401 P-MOSFET with Schottky bypass diode.</p></article>
+      <article class="sheet" style="--i:2"><h3>TI BQ25895 charger IC study</h3><p>Pinout and I2C register work on the 28-pin buck-boost charger, for a wearable/IoT charging circuit.</p></article>
+    </div>
+  </section>
 
-  <section id="experience"><div class="wrap split">
-    <h2>Experience</h2>
-    <div class="job">
+  <section id="experience" class="wrap split">
+    <h2 class="rv">Experience</h2>
+    <div class="job rv">
       <h3>LearnCorp</h3>
       <p>Internet of Things (IoT) Intern · Remote</p>
-      <p class="when">May 2025 – Jul 2025</p>
+      <p>May 2025 – Jul 2025</p>
       <ul>
         <li>Developed IoT applications using ESP32/ESP8266/Raspberry Pi with cloud dashboards.</li>
         <li>Worked on automation, monitoring, and smart agriculture systems.</li>
         <li>Built ESP32-based IoT solutions with Firebase for real-time data storage and communication.</li>
       </ul>
     </div>
-  </div></section>
+  </section>
 
-  <section id="achievements"><div class="wrap split">
-    <h2>Achievements</h2>
+  <section id="achievements" class="wrap split">
+    <h2 class="rv">Achievements</h2>
     <ul class="wins">
-      <li><b>Finalist</b><span>RūpaJña 2026 — National Level Prototype Challenge (top 45 of 200+ teams)</span></li>
-      <li><b>2nd place</b><span>Internet of Things Event, ColoriDo 2025</span></li>
-      <li><b>2nd place</b><span>Robo Race, MechMantra 2K25</span></li>
+      <li class="rv"><b>Finalist</b><span>RūpaJña 2026 — National Level Prototype Challenge (top 45 of 200+ teams)</span></li>
+      <li class="rv"><b>2nd place</b><span>Internet of Things Event, ColoriDo 2025</span></li>
+      <li class="rv"><b>2nd place</b><span>Robo Race, MechMantra 2K25</span></li>
     </ul>
-  </div></section>
+  </section>
 
-  <section id="education"><div class="wrap split">
-    <h2>Education &amp; Certifications</h2>
+  <section id="education" class="wrap split">
+    <h2 class="rv">Education &amp; Certifications</h2>
     <div class="edu">
-      <div class="job">
+      <div class="job rv">
         <h3>B.Tech, Internet of Things</h3>
         <p>RVR &amp; JC College of Engineering, Guntur — CGPA: 7.3/10</p>
-        <p class="when">2023 – 2027</p>
+        <p>2023 – 2027</p>
       </div>
-      <ul class="certs">
+      <ul class="certs rv">
         <li>LearnCorp IoT Internship</li>
         <li>Android Developer Virtual Internship</li>
         <li>NPTEL — Understanding Incubation &amp; Entrepreneurship (93%)</li>
       </ul>
     </div>
-  </div></section>
+  </section>
 </main>
 
-<footer><div class="wrap">rohith.kondapaneni6@gmail.com · +91 86399 68596</div></footer>
+<footer><div class="wrap">
+  <h2>Get in touch</h2>
+  <ul>
+    <li><a href="mailto:rohith.kondapaneni6@gmail.com">rohith.kondapaneni6@gmail.com</a><button type="button" class="copy" data-copy="rohith.kondapaneni6@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="r1" x="9" y="15" width="22" height="24" rx="5"/><path class="r2" d="M18 9h16a5 5 0 0 1 5 5v18"/><path class="ck" pathLength="1" d="M14 27l5 5 8-10"/></svg></button></li>
+    <li><a href="tel:+918639968596">+91 86399 68596</a><button type="button" class="copy" data-copy="+91 86399 68596" aria-label="Copy phone number"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="r1" x="9" y="15" width="22" height="24" rx="5"/><path class="r2" d="M18 9h16a5 5 0 0 1 5 5v18"/><path class="ck" pathLength="1" d="M14 27l5 5 8-10"/></svg></button></li>
+    <li><a href="https://www.linkedin.com/in/rohith-kondapaneni/" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+</div></footer>
+
+<dialog aria-labelledby="dt">
+  <h3 id="dt"></h3><p></p><ul class="tags"></ul>
+  <a class="btn main" target="_blank" rel="noopener">View on GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  <button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
 
 <script>
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,VT=!still&&!!document.startViewTransition;
 
-/* Perfboard that lights up near the pointer (Looksmith: Lamp on dots) */
+/* The menu sits in the bar on wide screens and in a dock on phones. It lives outside the bar because glass inside glass does not blur. */
 {
-  const board=document.querySelector('.board'),c=board.querySelector('canvas'),q=c.getContext('2d');
-  const RK=['11110010001','10001010010','10001010100','11110011000','10100010100','10010010010','10001010001'];
-  const COLS=17,ROWS=13,lit=(i,j)=>RK[j-3]&&RK[j-3][i-3]==='1';
-  let x=0,y=0,px=0,py=0,t=0,own=-9e9,last=0,seen=true,run=false;
-  const draw=()=>{
-    const w=board.clientWidth,g=board.clientHeight,d=Math.min(2,devicePixelRatio||1);
-    if(c.width!==Math.round(w*d)||c.height!==Math.round(g*d)){c.width=Math.round(w*d);c.height=Math.round(g*d)}
-    q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,w,g);
-    const s=w/COLS,R=s*3.4;
-    for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){
-      const a=(i+.5)*s,b=(j+.5)*g/ROWS,on=lit(i,j),k=still?0:Math.max(0,1-Math.hypot(a-x,b-y)/R);
-      const born=still?1:Math.min(1,Math.max(0,(t-.15-(i+j)*.03)/.3));
-      const A=on?[243,247,255]:[80,116,181],m=on?k:k*.55;
-      q.fillStyle=`rgb(${A.map((v,n)=>Math.round(v+([255,216,77][n]-v)*m))})`;
-      q.beginPath();q.arc(a,b,s*(on?.12+.22*born+.08*k:.1+.12*k),0,7);q.fill();
-    }
-  };
-  const frame=n=>{
-    if(!seen||document.hidden){run=false;return}
-    const d=Math.min(.05,(n-last)/1000),w=board.clientWidth,g=board.clientHeight;last=n;t+=d;
-    if(n-own>1800){px=w/2+Math.sin(t*.7)*w*.34;py=g/2+Math.sin(t*1.1+.6)*g*.28}
-    x+=(px-x)*Math.min(1,d*10);y+=(py-y)*Math.min(1,d*10);draw();requestAnimationFrame(frame);
-  };
-  const go=()=>{if(still)return draw();if(!run&&seen&&!document.hidden){run=true;last=performance.now();requestAnimationFrame(frame)}};
-  const move=e=>{const b=board.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;own=performance.now()};
-  board.addEventListener('pointermove',move);board.addEventListener('pointerdown',move);
-  new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()}).observe(board);
-  document.addEventListener('visibilitychange',go);new ResizeObserver(draw).observe(board);
+  const l=document.createElement('div');l.className='links';
+  l.innerHTML='<i class="marker"></i><a href="#skills">Skills</a><a href="#iot-projects">Projects</a><a href="#circuits">Circuits</a><a href="#experience">Experience</a><a href="#education">Education</a>';
+  const nav=$('.top');nav.insertBefore(l,$('.sky'));
 }
 
-/* Marker under the current section (Looksmith: Sliding marker) */
+/* Theme: the light pours out of the switch (Looksmith: Dark mode spreads like ink) */
 {
-  const nav=document.querySelector('.links'),m=nav.querySelector('.marker'),L=[...nav.querySelectorAll('a')];
-  const S=L.map(a=>document.querySelector(a.hash));let cur;
+  const rocker=$('.rocker'),sky=$('.sky');let busy=false;
+  const show=()=>{const d=root.dataset.theme==='dark';rocker.classList.toggle('up',!d);rocker.setAttribute('aria-checked',!d);sky.setAttribute('aria-checked',d);
+    $('meta[name=theme-color]').content=d?'#151515':'#E3E7EC'};
+  const flip=async from=>{
+    if(busy)return;
+    const next=root.dataset.theme==='dark'?'light':'dark';
+    const apply=()=>{root.dataset.theme=next;show();try{localStorage.setItem('theme',next)}catch{}};
+    if(!VT)return apply();
+    busy=true;
+    const b=from.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+    if(from===rocker){rocker.classList.toggle('up',next==='light');await new Promise(r=>setTimeout(r,110))}
+    root.classList.add('ink');
+    const v=document.startViewTransition(apply);
+    try{
+      await v.ready;
+      const N=40,R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))*1.45,p=[...Array(3)].map(()=>Math.random()*6.28);
+      const S=i=>{const a=i/N*6.283;return 1+.13*Math.sin(3*a+p[0])+.09*Math.sin(5*a+p[1])+.05*Math.sin(8*a+p[2])};
+      const F=[...Array(25)].map((_,k)=>{const t=k/24,q=t*t*(3-2*t);return{clipPath:'polygon('+[...Array(N)].map((_,i)=>{const a=i/N*6.283,s=S(i),r=R*q*(s+(1-s)*q);return`${(cx+Math.cos(a)*r).toFixed(1)}px ${(cy+Math.sin(a)*r).toFixed(1)}px`}).join(',')+')'}});
+      root.animate(F,{duration:850,easing:'linear',pseudoElement:'::view-transition-new(root)'});
+      await v.finished;
+    }catch{}
+    root.classList.remove('ink');busy=false;
+  };
+  rocker.onclick=()=>flip(rocker);sky.onclick=()=>flip(sky);show();
+}
+
+/* Things arrive as you reach them */
+if(!still){
+  const R=$$('.rv');R.forEach(e=>e.classList.add('wait'));
+  const io=new IntersectionObserver(E=>{let k=0;E.forEach(e=>{if(!e.isIntersecting)return;const t=e.target,d=Math.min(k++,6)*.06;io.unobserve(t);
+    t.style.setProperty('--d',d+'s');t.classList.add('go');requestAnimationFrame(()=>t.classList.remove('wait'));setTimeout(()=>t.classList.remove('go'),900+d*1000)})},{rootMargin:'0px 0px -8% 0px'});
+  R.forEach(e=>io.observe(e));
+}
+
+/* Scroll: bar, marker, filling words, stacking sheets */
+{
+  const top=$('.top'),nav=$('.links'),m=$('.marker'),L=[...nav.querySelectorAll('a')],S=L.map(a=>$(a.hash)),fill=$('.fill'),sheets=$$('.sheet');let cur,tick=0;
+  if(!still){fill.innerHTML=fill.textContent.split(' ').map(w=>`<span>${w.replace(/&/g,'&amp;')}</span>`).join(' ')}
+  const words=[...fill.children];
   const set=a=>{L.forEach(l=>{l.classList.toggle('on',l===a);l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')});
-    m.style.width=a?a.offsetWidth+'px':0;if(a){m.style.transform=`translateX(${a.offsetLeft}px)`;
-    if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-40,behavior:still?'auto':'smooth'})}};
-  const spy=()=>{let k=-1;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});
-    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=S.length-1;if(k!==cur){cur=k;set(L[k])}};
-  addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{cur=null;spy()});
-  document.fonts?.ready.then(()=>{cur=null;spy()});spy();
+    m.style.width=a?a.offsetWidth+'px':0;if(a)m.style.transform=`translateX(${a.offsetLeft}px)`};
+  const run=()=>{tick=0;const H=innerHeight;top.classList.toggle('small',scrollY>40);
+    let k=-1;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<H*.4)k=i});if(k!==cur){cur=k;set(L[k])}
+    if(still)return;
+    const f=fill.getBoundingClientRect(),p=(H*.88-f.top)/(H*.38+f.height);words.forEach((w,i)=>w.style.opacity=.22+.78*Math.max(0,Math.min(1,p*(words.length+4)-i)));
+    sheets.forEach((s,i)=>{const n=sheets[i+1];if(!n)return;const g=n.getBoundingClientRect().top-parseFloat(getComputedStyle(s).top),q=Math.max(0,Math.min(1,1-g/(s.offsetHeight+40)));s.style.transform=`scale(${1-q*.05})`});
+  };
+  const ask=()=>{if(!tick)tick=requestAnimationFrame(run)};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{cur=null;ask()});document.fonts?.ready.then(()=>{cur=null;ask()});run();
 }
 
-/* Project filters (Looksmith: Cards glide when filtered) */
+/* Projects: filter, light on the edge, and the same card growing open */
 {
-  const C=[...document.querySelectorAll('.card')],B=[...document.querySelectorAll('.filters button')];
-  const shown=()=>C.filter(c=>!c.classList.contains('off'));
+  const C=$$('.card'),B=$$('.filters button'),D=$('dialog'),shown=()=>C.filter(c=>!c.classList.contains('off'));let from=null,busy=false;
   B.forEach(b=>b.onclick=()=>{
     const was=shown(),A=was.map(c=>c.getBoundingClientRect()),f=b.dataset.f;
-    C.forEach(c=>c.classList.toggle('off',f!=='all'&&!c.dataset.k.split(' ').includes(f)));
-    B.forEach(o=>o.setAttribute('aria-pressed',o===b));
-    if(still)return;
-    shown().forEach(c=>{const i=was.indexOf(c);
-      if(i<0)return c.animate([{transform:'scale(.95)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});
-      const n=c.getBoundingClientRect(),x=A[i].left-n.left,y=A[i].top-n.top;
-      if(x||y)c.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'})});
-  });
+    C.forEach(c=>{c.classList.toggle('off',f!=='all'&&!c.dataset.k.split(' ').includes(f));c.classList.remove('wait')});
+    B.forEach(o=>o.setAttribute('aria-pressed',o===b));if(still)return;
+    shown().forEach(c=>{const i=was.indexOf(c);if(i<0)return c.animate([{transform:'scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+      const n=c.getBoundingClientRect(),x=A[i].left-n.left,y=A[i].top-n.top;if(x||y)c.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.2,1)'})})});
+  $('.grid').addEventListener('pointermove',e=>C.forEach(c=>{const b=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-b.left+'px');c.style.setProperty('--y',e.clientY-b.top+'px')}));
+  const name=(el,t,on)=>{el.style.viewTransitionName=on?'card':'';t.style.viewTransitionName=on?'ctitle':''};
+  const T=c=>c.querySelector('h3 button'),dt=D.querySelector('h3');
+  const swap=async(a,at,b,bt,fn)=>{if(!VT)return fn();busy=true;name(a,at,1);const v=document.startViewTransition(()=>{name(a,at,0);fn();name(b,bt,1)});try{await v.finished}catch{}name(b,bt,0);busy=false};
+  const open=c=>{if(busy)return;from=c;c.classList.remove('wait','go');
+    dt.textContent=T(c).textContent;D.querySelector('p').textContent=c.querySelector('p').textContent;D.querySelector('.tags').innerHTML=c.querySelector('.tags').innerHTML;
+    const a=D.querySelector('.btn');a.hidden=!c.dataset.url;if(c.dataset.url)a.href=c.dataset.url;
+    swap(c,T(c),D,dt,()=>{c.style.visibility='hidden';D.showModal()})};
+  const close=()=>{if(busy||!D.open)return;const c=from;swap(D,dt,c,T(c),()=>{D.close();c.style.visibility='';T(c).focus({preventScroll:true})})};
+  C.forEach(c=>T(c).onclick=()=>open(c));
+  D.querySelector('.x').onclick=close;D.addEventListener('cancel',e=>{e.preventDefault();close()});D.addEventListener('close',()=>{if(from)from.style.visibility=''});
+  D.addEventListener('click',e=>{if(e.target!==D)return;const b=D.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()});
 }
 
-/* Copy email and phone (Looksmith: Copy) */
-document.querySelectorAll('.copy').forEach(b=>{let t;const name=b.getAttribute('aria-label');b.onclick=async()=>{
+/* Portrait leans towards the pointer (Looksmith: Glossy tilt) */
+if(!still&&matchMedia('(hover:hover)').matches){
+  const h=$('.hero'),p=$('.photo');
+  h.addEventListener('pointermove',e=>{const b=p.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/b.width)),y=Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/b.height));
+    const s=(k,v)=>p.style.setProperty(k,v);s('--ry',x*7+'deg');s('--rx',-y*6+'deg');s('--mx',x*8+'px');s('--gx',50+x*50+'%');s('--gy',50+y*50+'%')});
+  h.addEventListener('pointerleave',()=>['--ry','--rx','--mx','--gx','--gy'].forEach(k=>p.style.removeProperty(k)));
+}
+
+$$('.copy').forEach(b=>{let t;const n=b.getAttribute('aria-label');b.onclick=async()=>{
   try{await navigator.clipboard.writeText(b.dataset.copy)}catch{return}
-  clearTimeout(t);b.classList.add('on');b.setAttribute('aria-label','Copied');
-  t=setTimeout(()=>{b.classList.remove('on');b.setAttribute('aria-label',name)},1700)}});
+  clearTimeout(t);b.classList.add('on');b.setAttribute('aria-label','Copied');t=setTimeout(()=>{b.classList.remove('on');b.setAttribute('aria-label',n)},1700)}});
 </script>
 </body>
 </html>
