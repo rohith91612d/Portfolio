@@ -13,13 +13,13 @@ try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.do
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Looksmith colour sets: 052 Soot, Nickel, Safety orange (dark) and 048 Silver, Blue black, Tangerine (light) */
-:root{color-scheme:dark;--page:#151515;--text:#E4E4E1;--third:#FF7A1A;--on-third:#151515;--soft:#1E1E1E;--up:#272727;--line:#353535;--quiet:#A5A5A2;
---glass:rgba(38,38,38,.72);--rim:rgba(255,255,255,.09);--lamp:rgba(255,190,140,.10);
+/* Looksmith colour sets: 052 Soot, Nickel (dark) and 048 Silver, Blue black (light), with greens from 041 Phosphor and 043 Signal green */
+:root{color-scheme:dark;--page:#151515;--text:#E4E4E1;--third:#3DF08A;--on-third:#0D1512;--soft:#1E1E1E;--up:#272727;--line:#353535;--quiet:#A5A5A2;
+--glass:rgba(38,38,38,.72);--rim:rgba(255,255,255,.09);--lamp:rgba(110,240,165,.08);
 --sh:0 1px 1px rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.22),0 28px 56px rgba(0,0,0,.28);
 --plate1:#303030;--plate2:#1f1f1f;--well:#0c0c0c;--pad1:#3b3b3b;--pad2:#292929;
 --e:cubic-bezier(.2,.8,.2,1);--spring:linear(0,.22 6%,.62 14%,.93 22%,1.07 30%,1.1 36%,1.05 46%,.99 58%,.985 68%,1)}
-[data-theme=light]{color-scheme:light;--page:#E3E7EC;--text:#111927;--third:#B93C0A;--on-third:#fff;--soft:#EFF2F5;--up:#FAFBFC;--line:#C3CAD3;--quiet:#465062;
+[data-theme=light]{color-scheme:light;--page:#E3E7EC;--text:#111927;--third:#08703B;--on-third:#fff;--soft:#EFF2F5;--up:#FAFBFC;--line:#C3CAD3;--quiet:#465062;
 --glass:rgba(246,248,250,.74);--rim:rgba(255,255,255,.95);--lamp:rgba(255,255,255,.95);
 --sh:0 1px 1px rgba(28,42,64,.08),0 8px 16px rgba(28,42,64,.07),0 28px 56px rgba(28,42,64,.12);
 --plate1:#fff;--plate2:#E6EAEE;--well:#A9B2BD;--pad1:#fff;--pad2:#E9EDF1}
@@ -66,13 +66,13 @@ h1 span{display:block;overflow:hidden;padding:0 .06em .16em;margin-bottom:-.13em
 /* Portrait: the site lights the photo (Looksmith: Glossy tilt) */
 .me{position:relative;width:420px;margin:0 0 28px 44px;perspective:1100px}
 .photo{position:relative;height:500px;border-radius:44px;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--e);
-background:radial-gradient(300px 300px at 50% 42%,#8a4a20,transparent 72%),linear-gradient(#2b2623,#1a1817);box-shadow:0 2px 3px rgba(0,0,0,.22),0 18px 30px rgba(0,0,0,.2),0 50px 80px rgba(0,0,0,.3)}
+background:radial-gradient(300px 300px at 50% 42%,#1f6b43,transparent 72%),linear-gradient(#1f2823,#151a17);box-shadow:0 2px 3px rgba(0,0,0,.22),0 18px 30px rgba(0,0,0,.2),0 50px 80px rgba(0,0,0,.3)}
 [data-theme=light] .photo{background:radial-gradient(330px 330px at 50% 40%,#fff,transparent 74%),linear-gradient(#dfe5eb,#c3ccd6);box-shadow:0 2px 3px rgba(28,42,64,.16),0 18px 30px rgba(28,42,64,.13),0 50px 80px rgba(28,42,64,.2)}
 .photo img{position:absolute;left:50%;bottom:-1px;width:112%;max-width:none;height:auto;transform:translateX(calc(-50% + var(--mx,0px)));transition:transform .5s var(--e);filter:brightness(.93)}
 [data-theme=light] .photo img{filter:none}
 .photo::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(340px circle at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.16),transparent 70%);pointer-events:none}
 .photo::after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 1px var(--rim),inset 0 0 0 1px rgba(255,255,255,.05);pointer-events:none}
-.face{width:36px;height:36px;border-radius:50%;overflow:hidden;position:relative;flex:none;margin-right:-6px;background:radial-gradient(circle at 50% 35%,#a65a28,#2b2623)}
+.face{width:36px;height:36px;border-radius:50%;overflow:hidden;position:relative;flex:none;margin-right:-6px;background:radial-gradient(circle at 50% 35%,#2a8a57,#1f2823)}
 [data-theme=light] .face{background:radial-gradient(circle at 50% 35%,#fff,#b9c3ce)}
 .face img{position:absolute;width:54px;left:-9px;top:1px;height:auto}
 /* Wall switch (from Looksmith: Rocker) */
@@ -89,7 +89,7 @@ background:radial-gradient(300px 300px at 50% 42%,#8a4a20,transparent 72%),linea
 .rocker.up .paddle::before{opacity:0}.rocker.up .paddle::after{opacity:1}
 .mk{position:absolute;z-index:1;left:50%;translate:-50% 0;border:0 solid var(--quiet);opacity:.75}
 .mk.a{top:20px;width:2.5px;height:13px;background:var(--quiet);border-radius:2px}.mk.b{bottom:18px;width:13px;height:13px;border-width:2.5px;border-radius:50%}
-.led{position:absolute;bottom:13px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ff8a2b;box-shadow:0 0 6px 1px rgba(255,130,40,.9),0 0 26px 8px rgba(255,122,26,.42);transition:background .3s,box-shadow .3s}
+.led{position:absolute;bottom:13px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#3DF08A;box-shadow:0 0 6px 1px rgba(61,240,138,.9),0 0 26px 8px rgba(61,240,138,.38);transition:background .3s,box-shadow .3s}
 [data-theme=light] .led{background:#b9c0c9;box-shadow:inset 0 1px 2px rgba(28,42,64,.45)}
 
 section.wrap{padding-top:96px;padding-bottom:96px}
