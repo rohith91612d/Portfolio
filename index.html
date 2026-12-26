@@ -146,6 +146,7 @@
   .card:hover .stack span{background:#222838; color:#B9C2D6;}
   .card h3{font-size:15.5px; margin:0 0 8px; font-weight:600;}
   .card p{color:var(--muted); font-size:13.8px; margin:0 0 12px;}
+  .card-link{color:var(--accent); white-space:nowrap;}
   .card .stack{display:flex; flex-wrap:wrap; gap:6px;}
   .card .stack span{font-size:11.5px; padding:3px 8px; border-radius:6px; background:#1B2029; color:#9AA2B1; font-family:'IBM Plex Mono', monospace;}
 
@@ -266,7 +267,7 @@
   <section id="iot-projects" class="reveal">
     <div class="sec-head">
       <h2>IoT &amp; Embedded Projects</h2>
-      <span class="count mono">09</span>
+      <span class="count mono">15</span>
       <span class="spacer"></span>
       <a class="li-link" href="https://www.linkedin.com/in/rohith-kondapaneni/details/projects/" target="_blank" rel="noopener">
         More on LinkedIn
@@ -274,6 +275,42 @@
       </a>
     </div>
     <div class="card-grid">
+
+      <div class="card">
+        <h3>HomeNode Smart Home</h3>
+        <p>Plug-and-play smart home system: flash one firmware on any ESP32, then add rooms, devices and automations from the app. Rules run on the nodes themselves, with a Kotlin Android app, a web dashboard, a touch panel, sensor history and a local Wi-Fi mode.</p>
+        <div class="stack"><span>ESP32-C3</span><span>ESP32-S3</span><span>Firebase</span><span>Kotlin</span><span>Node.js</span></div>
+      </div>
+
+      <div class="card">
+        <h3>PicoDeck USB Macro Deck</h3>
+        <p>9-key macro deck on a Raspberry Pi Pico, hand-wired on perfboard. Macros are saved on the device, an OLED shows live CPU, GPU, RAM and network stats, and keys are set up from a browser-based configurator. <a class="card-link" href="https://github.com/rohith91612d/pico-macro-deck" target="_blank" rel="noopener">View on GitHub</a></p>
+        <div class="stack"><span>Raspberry Pi Pico</span><span>CircuitPython</span><span>SSD1306</span><span>Web Serial</span><span>Python</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Desk Buddy</h3>
+        <p>ESP32-C6 desk companion with a 1.47&quot; display, touch switch and servo. Shows tasks, the time and a focus timer, with an animated face whose expression changes with how the day is going.</p>
+        <div class="stack"><span>ESP32-C6</span><span>ST7789</span><span>Servo</span><span>Touch</span></div>
+      </div>
+
+      <div class="card">
+        <h3>AI &amp; IoT Smart Helmet</h3>
+        <p>Four-member college team project, in progress. Raspberry Pi 5 helmet system designed for rider identification, alcohol detection with ignition lock, accident detection with emergency calls, and guardian alerts through a mobile app.</p>
+        <div class="stack"><span>Raspberry Pi 5</span><span>Computer Vision</span><span>Sensors</span><span>Team project</span></div>
+      </div>
+
+      <div class="card">
+        <h3>SecureKey Touch Panel</h3>
+        <p>Customised build of the open-source SecureKey password manager by Shubh Jaiswal, running on an ESP32-S3 AMOLED touch display and extended with ESP-NOW relay control.</p>
+        <div class="stack"><span>ESP32-S3</span><span>AMOLED</span><span>ESP-NOW</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Looksmith Design Library</h3>
+        <p>Searchable library of 4,941 UI pieces with working code, packaged as a plugin and MCP server for AI apps. Combines 1,207 pieces of its own with 3,734 open-source designs by Uiverse makers.</p>
+        <div class="stack"><span>JavaScript</span><span>Node.js</span><span>MCP</span><span>HTML / CSS</span></div>
+      </div>
 
       <div class="card">
         <h3>Multi-Node ESP32 Macro Deck</h3>
